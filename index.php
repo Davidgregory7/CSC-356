@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mars tours | Ares Passage</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Keep navigation available throughout the application process. -->
+  <header>
+    <a class="brand" href="index.php"><i aria-hidden="true"></i>Ares Passage</a>
+    <nav aria-label="Main"><a href="index.php" aria-current="page">Home</a><a href="apply.php">Pilot application</a></nav>
+  </header>
+  <main>
+    <!-- The decorative planet is drawn with CSS and a local texture. -->
+    <section class="hero">
+      <div class="planet" aria-hidden="true"></div>
+      <div class="intro">
+        <small>Flight crew recruitment</small>
+        <h1>Fly us to<br><em>Mars.</em></h1>
+        <p>Ares Passage takes travelers from Earth orbit to the red planet. Join our pilots to guide passengers over the canyons of Valles Marineris and bring them safely home.</p>
+        <a class="button" href="apply.php">Apply to fly &nbsp; ↗</a>
+      </div>
+    </section>
+    <section class="route" aria-label="Tour itinerary">
+      <div><small>01 / Departure</small>Earth orbit</div>
+      <div><small>02 / Flyover</small>Valles Marineris</div>
+      <div><small>03 / Return</small>Earth reentry</div>
+    </section>
+  </main>
+  <footer>Ares Passage &nbsp; / &nbsp; Mars tours · Student project by David Gregory</footer>
+</body>
+</html>
