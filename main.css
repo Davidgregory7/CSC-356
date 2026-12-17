@@ -1,0 +1,45 @@
+/* Shared palette and centered page frame */
+* { box-sizing:border-box }
+:root { color-scheme:dark; --rust:#ff8156; --line:#35353c }
+body { margin:auto; width:min(1120px,90%); background:#0c0d12; color:#fff7ee; font:16px/1.55 Arial,sans-serif }
+header,nav,.brand,.route { display:flex; align-items:center; gap:24px }
+header { justify-content:space-between; padding:24px 0; border-bottom:1px solid var(--line) }
+a { color:inherit; text-decoration:none }
+.brand { font-size:21px; font-weight:bold; gap:12px; letter-spacing:-1px }
+i { width:27px; height:27px; border-radius:50%; background:linear-gradient(155deg,var(--rust) 45%,transparent 46% 54%,var(--rust) 55%) }
+nav,footer { font-size:14px; color:#bbbcc8 }
+a:hover,[aria-current],em,small { color:var(--rust) }
+small,dt { display:block; font: bold 12px/1.6 monospace; text-transform:uppercase; letter-spacing:2px }
+h1 { font-size:clamp(36px,5vw,64px); line-height:1; letter-spacing:-.055em; margin:20px 0 }
+p { color:#c8c8d1; max-width:58ch; font-size:17px }
+.button { display:inline-block; cursor:pointer; background:var(--rust); color:#180f0c; padding:15px 25px; border:0; border-radius:8px; font:bold 16px Arial; margin-top:12px }
+.button:hover { background:#ffb397; color:black }
+:focus-visible { outline:3px solid #ffca97; outline-offset:4px }
+/* Light falls across the planet from the upper left. */
+.hero { position:relative; isolation:isolate; padding:72px 0 }
+.intro { width:45% }
+.hero h1 { font-size:clamp(76px,9vw,124px); line-height:.94 }
+em { font-style:normal }
+.planet { position:absolute; z-index:-1; width:48%; aspect-ratio:1; right:1%; top:50%; transform:translateY(-50%); border-radius:50%;
+ background:radial-gradient(circle at 21% 23%,transparent 15%,#5c130b55 42%,#130c14ee 69%,#0c0d12 80%),url(texture.svg),linear-gradient(145deg,#ffbe83,#bd4024 55%,#280e13);
+ box-shadow:inset 5px 4px 10px #ffb57e88,-20px -18px 85px #ff582123 }
+.route { border-top:1px solid var(--line); padding:30px 0; font-size:21px }
+.route div { flex:1 }
+.route small { margin-bottom:6px }
+footer { padding:24px 0; border-top:1px solid var(--line) }
+/* Labels wrap their controls for accessible click targets. */
+.panel { max-width:780px; margin:55px auto; overflow-wrap:anywhere }
+form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:32px }
+.wide { grid-column:1/-1 }
+input,textarea,select { display:block; width:100%; margin-top:7px; background:#191a22; border:1px solid #616271; border-radius:7px; padding:13px; font:inherit; color:white }
+textarea { resize:vertical }
+dt { color:var(--rust); border-top:1px solid var(--line); padding-top:16px }
+dd { margin:4px 0 16px; white-space:pre-wrap }
+/* Stack fields and move the illustration below the copy on phones. */
+@media(max-width:730px){
+ header,.route { flex-direction:column; align-items:flex-start; gap:16px }
+ form { grid-template-columns:1fr }
+ .intro { width:100% }
+ .hero { display:flex; flex-direction:column-reverse; padding:42px 0 }
+ .planet { position:static; transform:none; width:78%; margin:35px auto 0 }
+}
