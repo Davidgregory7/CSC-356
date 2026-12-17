@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mars tours | Ares Passage</title>
   <link rel="stylesheet" href="main.css">
+  <!-- Wait until the page is parsed before checking for a form. -->
+  <script src="validation.js" defer></script>
 </head>
 <body>
   <!-- Keep navigation available throughout the application process. -->
