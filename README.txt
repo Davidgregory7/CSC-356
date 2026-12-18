@@ -8,3 +8,6 @@ htdocs folder, start Apache and visit http://localhost/Ares/.
 Try submitting empty answers, negative hours and a short announcement.
 Then enter sample details and submit to see all six answers on receipt.php.
 This classroom demo does not store applications or send email.
+
+Choose Departures to see the next simulated Mars flight in UTC and local time.
+The countdown refreshes every minute and advances to the next flight automatically.
