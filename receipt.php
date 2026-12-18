@@ -45,7 +45,9 @@ function escape($text) {
   <!-- Keep navigation available throughout the application process. -->
   <header>
     <a class="brand" href="index.php"><i aria-hidden="true"></i>Ares Passage</a>
-    <nav aria-label="Main"><a href="index.php">Home</a><a href="apply.php">Pilot application</a></nav>
+    <nav aria-label="Main"><a href="index.php">Home</a>
+      <a href="departures.php">Departures</a>
+      <a href="apply.php">Pilot application</a></nav>
   </header>
   <main>
     <section class="panel">
