@@ -65,3 +65,26 @@ nav [aria-current] { border-color:var(--rust) }
   #clock div { width:min(31%,132px) }
   .launch { padding:42px 0 }
 }
+
+/* Crew pages share the public site's navigation and Mars illustration. */
+.signin { width:min(46%,440px) }
+.signin h1 { font-size:clamp(34px,4vw,54px) }
+#login { grid-template-columns:1fr; gap:16px }
+.alert { border-left:3px solid var(--rust); padding-left:12px; color:#ffd3bf }
+.briefing { padding:48px 0 }
+.identity,.duty { display:flex; gap:22px; justify-content:space-between }
+.identity { align-items:center }
+.identity form { display:block; margin:0 }
+.identity button { padding:10px 16px; border:1px solid #858593; background:transparent;
+  border-radius:8px; color:white; cursor:pointer; white-space:nowrap }
+.identity button:hover { border-color:var(--rust) }
+.duty article { flex:1; background:#171820; padding:26px; border:1px solid var(--line); border-radius:14px }
+.duty label { display:flex; align-items:center; gap:14px; padding:13px 0; cursor:pointer }
+.duty input { width:20px; height:20px; flex:none; margin:0; accent-color:var(--rust) }
+.duty p { font-size:15px }
+@media(max-width:820px){
+  header { flex-direction:column; align-items:flex-start }
+  .duty { flex-direction:column }
+  .signin { width:100% }
+  .crew .planet { display:none }
+}

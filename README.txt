@@ -1,13 +1,32 @@
-Ares Passage | David Gregory
-Unzip the folder and open it in VS Code. With PHP 8 installed, run
-php -S localhost:8000
-in the terminal from the folder containing index.php. Open http://localhost:8000
-in your browser. Stop with Ctrl+C. Alternatively, copy Ares into XAMPP's
-htdocs folder, start Apache and visit http://localhost/Ares/.
+Ares Passage | David Gregory | CSC-356
+Employee intranet (local Windows project)
 
-Try submitting empty answers, negative hours and a short announcement.
-Then enter sample details and submit to see all six answers on receipt.php.
-This classroom demo does not store applications or send email.
+1. Keep MySQL running on 127.0.0.1:3306. If you already created ares_passage,
+   skip the original SQL import. On a fresh server run ares_passage.sql once
+   in Workbench as an administrator. This provides Maya Chen, employee 1.
+2. Extract the project and open the folder containing Start-Ares.ps1 in VS Code.
+   Stop any previous PHP server with Ctrl+C. Use PHP 8.1+ with PDO MySQL.
+3. In a PowerShell terminal in that folder run
+   .\Start-Ares.ps1
+   If local policy blocks unsigned scripts, review the launcher and run its
+   contents directly in the PowerShell terminal if permitted on your PC.
+4. First run only: enter the local MySQL root password, then choose and confirm
+   a DIFFERENT 12-72 character ASCII password for the employee. Input is hidden.
+   The launcher runs setup.php and employee_access.sql. Do not run setup via a URL.
+5. Visit http://127.0.0.1:8000/login.php and use mchen with the employee password.
+   Leave PowerShell open. Use Sign out when done and Ctrl+C to stop PHP.
+   Run the same launcher next time. The public pages also work at the root URL.
 
-Choose Departures to see the next simulated Mars flight in UTC and local time.
-The countdown refreshes every minute and advances to the next flight automatically.
+The launcher stores a randomly generated read-only database credential under
+%LOCALAPPDATA%\AresPassage\reader.key. Keep it private and outside the project.
+The employee password is hashed in employee_accounts. Existing employee passwords
+are never overwritten. The root password is only used during local provisioning.
+Use this classroom project locally. Public deployment would require HTTPS and
+additional controls such as login rate limiting.
+
+Checks to try:
+- Open intranet.php before signing in. It should redirect to login.php.
+- Submit blanks, then a wrong password. Neither should open the briefing.
+- Sign in as mchen. Compare the flight with the next future Tours row in Workbench.
+- Sign out, then reopen intranet.php. It should return to login.php.
+- The preflight checklist is temporary and clears on reload.
