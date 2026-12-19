@@ -88,3 +88,24 @@ nav [aria-current] { border-color:var(--rust) }
   .signin { width:100% }
   .crew .planet { display:none }
 }
+
+/* Keep the filter and results below the countdown on the Departures page. */
+.catalog { border-top:1px solid var(--line); padding:36px 0 52px }
+.catalog-bar { display:flex; justify-content:space-between; align-items:end; gap:16px }
+.catalog h2 { margin:6px 0 0; font-size:36px; line-height:1.2 }
+#port-picker { min-width:240px; font-size:15px }
+#result-count { color:#c8c8d1; font-size:15px }
+.flight { display:grid; grid-template-columns:1.45fr 1.1fr .8fr 1fr; align-items:center;
+  gap:18px; border-top:1px solid var(--line); padding:22px 0 }
+.flight h3 { margin:0; font-size:19px }
+.flight small { font-size:11px; margin-bottom:4px }
+@media(max-width:900px){
+  .flight { grid-template-columns:1fr 1fr }
+}
+@media(max-width:560px){
+  .catalog-bar { display:block }
+  #port-picker:not([hidden]) { display:block; margin-top:18px; min-width:0 }
+  .flight { grid-template-columns:1fr; gap:12px }
+  .flight div { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline }
+  .flight small { min-width:104px }
+}

@@ -6,6 +6,35 @@ $interval = 14 * 86400;
 $now = time();
 $trips = max(0, floor(($now - $first) / $interval) + 1);
 $next = (int) ($first + $trips * $interval);
+
+// Keep the catalog usable when running the public site without MySQL.
+// Each row lists the tour, UTC departure, spacecraft and launch site.
+$tours = [
+    ['Valles Marineris Flyover', '2027-01-01 18:00:00', 'Stargazer', 'Pacific Gateway'],
+    ['Olympus Mons Summit View', '2027-01-15 18:00:00', 'Red Falcon', 'Gulf Starport'],
+    ['Gale Crater Expedition', '2027-01-29 18:00:00', 'Solstice', 'Atlantic Terminal'],
+    ['Phobos Moon Pass', '2027-02-12 18:00:00', 'Horizon', 'Aurora Station'],
+    ['Martian Polar Ice Tour', '2027-02-26 18:00:00', 'Odyssey', 'Desert Launch Center']
+];
+$sample = true;
+if (getenv('ARES_DB_USER') && is_file(__DIR__ . '/database.php')) {
+    require_once __DIR__ . '/database.php';
+    try {
+        // Use the existing read-only connection and match each tour to its ship and port.
+        $tours = database()->query('SELECT tour_name, departure_utc, craft_name, port_name
+            FROM Tours JOIN Spacecraft USING (spacecraft_id)
+            JOIN Spaceports USING (spaceport_id) ORDER BY departure_utc')->fetchAll(PDO::FETCH_NUM);
+        $sample = false;
+    } catch (PDOException $error) {
+        // Keep the labeled preview visible without exposing database details.
+    }
+}
+// List each spaceport once, even when several flights depart from the same site.
+$ports = array_unique(array_column($tours, 3));
+sort($ports);
+function displayText(string $value): string {
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -25,7 +54,8 @@ $next = (int) ($first + $trips * $interval);
       <a href="apply.php">Pilot application</a>
       <a href="login.php">Employee login</a></nav>
   </header>
-  <main class="launch">
+  <main>
+  <section class="launch">
     <div class="planet" aria-hidden="true"></div>
     <small>Earth orbit &nbsp; → &nbsp; Mars</small>
     <h1>Next departure</h1>
@@ -42,7 +72,57 @@ $next = (int) ($first + $trips * $interval);
     <p id="advice" role="status"></p>
     <noscript>Enable JavaScript for the live countdown.</noscript>
     <p>Flights depart every other Friday at 18:00 UTC.</p>
+  </section>
+  <section class="catalog" aria-labelledby="tour-title">
+    <div class="catalog-bar">
+      <div>
+        <small><?= $sample ? 'Sample schedule' : 'Flight schedule' ?> / UTC</small>
+        <h2 id="tour-title">Mars tours</h2>
+      </div>
+      <!-- Keep the full schedule readable if JavaScript is disabled. -->
+      <label id="port-picker" hidden>Launch site
+        <select id="port" aria-controls="tour-list">
+          <option value="">All spaceports</option>
+          <?php foreach ($ports as $port): ?>
+            <option value="<?= displayText($port) ?>"><?= displayText($port) ?></option>
+          <?php endforeach ?>
+        </select>
+      </label>
+    </div>
+    <p id="result-count" role="status"><?= count($tours) ?> tours</p>
+    <div id="tour-list">
+      <?php foreach ($tours as [$name, $date, $ship, $port]): ?>
+        <article class="flight" data-port="<?= displayText($port) ?>">
+          <h3><?= displayText($name) ?></h3>
+          <div><small>Departure</small><?= gmdate('M j, Y · H:i', strtotime($date . ' UTC')) ?></div>
+          <div><small>Spacecraft</small><?= displayText($ship) ?></div>
+          <div><small>Launch site</small><?= displayText($port) ?></div>
+        </article>
+      <?php endforeach ?>
+    </div>
+  </section>
   </main>
+  <!-- Load a local copy of jQuery so filtering also works offline. -->
+  <script src="jquery-3.7.1.min.js"></script>
+  <script>
+    jQuery(function ($) { // Wait until the document is ready and use $ as the jQuery shortcut.
+        const $port = $('#port'); // Find the launch site dropdown by its unique ID.
+        const $flights = $('#tour-list .flight'); // Keep a reference to all tour rows, including hidden ones.
+        $port.on('change', function () { // Run the filter each time the visitor chooses a spaceport.
+            const selected = $(this).val(); // Read the chosen port, or an empty string for all ports.
+            let count = 0; // Start a new count for this selection.
+            $flights.each(function () { // Visit each tour independently, leaving the countdown alone.
+                const $row = $(this); // Wrap the current article so we can use jQuery methods on it.
+                const match = selected === '' || $row.attr('data-port') === selected; // Compare the exact port names.
+                $row.toggle(match); // Show matching tours and hide all other rows.
+                if (match) count++; // Count only the rows that passed the filter.
+            }); // Finish checking every flight before updating the result summary.
+            $('#result-count').text(count === 1 ? '1 tour' : count + ' tours'); // Announce the new total as plain text.
+        }); // Finish registering the dropdown handler.
+        $port.trigger('change'); // Apply any selection restored by the browser on page load.
+        $('#port-picker').prop('hidden', $flights.length === 0); // Reveal the control only when tours exist.
+    }); // End the document-ready callback.
+  </script>
   <footer>Ares Passage &nbsp; / &nbsp; Mars tours · Student project by David Gregory</footer>
 </body>
 </html>
