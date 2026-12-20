@@ -29,7 +29,7 @@ try {
     $env:ARES_NEW_PASSWORD = $null
     $env:ARES_DB_USER = 'ares_crew_reader'
     $env:ARES_DB_PASSWORD = (Get-Content $env:ARES_SETTINGS -Raw).Trim()
-    Write-Host 'Open http://127.0.0.1:8000/login.php and sign in as mchen. Stop with Ctrl+C.'
+    Write-Host 'Open http://127.0.0.1:8000/ for the trip planner. Employee ID: mchen. Stop with Ctrl+C.'
     & $php @options -S 127.0.0.1:8000
 } finally {
     $env:ARES_DB_PASSWORD = $null

@@ -73,10 +73,10 @@ function displayText(string $value): string {
     <noscript>Enable JavaScript for the live countdown.</noscript>
     <p>Flights depart every other Friday at 18:00 UTC.</p>
   </section>
-  <section class="catalog" aria-labelledby="tour-title">
+  <section id="tours" class="catalog" aria-labelledby="tour-title">
     <div class="catalog-bar">
       <div>
-        <small><?= $sample ? 'Sample schedule' : 'Flight schedule' ?> / UTC</small>
+        <small><?= $sample ? 'Sample schedule' : 'MySQL schedule' ?> / UTC</small>
         <h2 id="tour-title">Mars tours</h2>
       </div>
       <!-- Keep the full schedule readable if JavaScript is disabled. -->
@@ -89,6 +89,7 @@ function displayText(string $value): string {
         </select>
       </label>
     </div>
+    <p>Filter by launch site and select a flight to estimate your group fare.</p>
     <p id="result-count" role="status"><?= count($tours) ?> tours</p>
     <div id="tour-list">
       <?php foreach ($tours as [$name, $date, $ship, $port]): ?>
@@ -97,10 +98,37 @@ function displayText(string $value): string {
           <div><small>Departure</small><?= gmdate('M j, Y · H:i', strtotime($date . ' UTC')) ?></div>
           <div><small>Spacecraft</small><?= displayText($ship) ?></div>
           <div><small>Launch site</small><?= displayText($port) ?></div>
+          <!-- Keep the displayed date and the itinerary tied to this same row. -->
+          <button class="plan" type="button" hidden data-utc="<?= gmdate('c', strtotime($date . ' UTC')) ?>"
+                  data-ship="<?= displayText($ship) ?>" aria-label="Plan <?= displayText($name) ?>">Plan trip →</button>
         </article>
       <?php endforeach ?>
     </div>
   </section>
+  <!-- Native dialog handles keyboard focus and the Escape key. -->
+  <dialog id="planner" aria-labelledby="trip-title">
+    <button type="button" id="close-trip" aria-label="Close planner">×</button>
+    <small><?= $sample ? 'Sample itinerary' : 'Trip planner' ?> / USD</small>
+    <h2 id="trip-title"></h2>
+    <p id="journey"></p>
+    <div class="choices">
+      <label>Travelers<select id="people"></select></label>
+      <label>Cabin<select id="cabin"></select></label>
+    </div>
+    <div class="quote" aria-live="polite">
+      <span id="calculation"></span>
+      <strong id="total"></strong>
+    </div>
+    <p id="notice"></p>
+    <a class="button" id="save-trip" download="Ares-itinerary.txt">Download itinerary</a>
+  </dialog>
+  <!-- JSON keeps classroom prices separate from the flight schedule.
+       Escape markup characters before embedding data in the HTML document. -->
+  <script id="prices" type="application/json"><?= json_encode(
+      json_decode(file_get_contents(__DIR__ . '/fares.json'), true, 512, JSON_THROW_ON_ERROR),
+      JSON_HEX_TAG | JSON_THROW_ON_ERROR
+  ) ?></script>
+  <script src="planner.js" defer></script>
   </main>
   <!-- Load a local copy of jQuery so filtering also works offline. -->
   <script src="jquery-3.7.1.min.js"></script>

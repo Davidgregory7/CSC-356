@@ -22,10 +22,11 @@
     <section class="hero">
       <div class="planet" aria-hidden="true"></div>
       <div class="intro">
-        <small>Flight crew recruitment</small>
-        <h1>Fly us to<br><em>Mars.</em></h1>
-        <p>Ares Passage takes travelers from Earth orbit to the red planet. Join our pilots to guide passengers over the canyons of Valles Marineris and bring them safely home.</p>
-        <a class="button" href="apply.php">Apply to fly &nbsp; ↗</a>
+        <small>Earth orbit &nbsp; / &nbsp; Mars tours</small>
+        <h1>Fly to<br><em>Mars.</em></h1>
+        <p>Glide above Valles Marineris or take in the summit of Olympus Mons. Choose a launch site, compare cabin fares and take your itinerary with you.</p>
+        <a class="button" href="departures.php#tours">Plan a trip &nbsp; →</a>
+        <a class="secondary" href="apply.php">Apply to fly</a>
       </div>
     </section>
     <section class="route" aria-label="Tour itinerary">

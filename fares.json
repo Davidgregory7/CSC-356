@@ -1,0 +1,8 @@
+{
+  "currency": "USD",
+  "maxTravelers": 8,
+  "cabins": [
+    {"name": "Standard", "fare": 125000},
+    {"name": "Panorama", "fare": 165000}
+  ]
+}

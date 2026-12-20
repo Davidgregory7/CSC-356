@@ -109,3 +109,25 @@ nav [aria-current] { border-color:var(--rust) }
   .flight div { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline }
   .flight small { min-width:104px }
 }
+
+/* Keep the tour information readable alongside the planning action. */
+.secondary { display:inline-block; padding:12px 16px; text-decoration:underline; text-underline-offset:5px }
+@media(min-width:901px){
+  .flight { grid-template-columns:1.4fr 1.15fr .8fr 1fr auto }
+}
+.plan,#close-trip { cursor:pointer; color:var(--rust); background:transparent; border:1px solid #92533e;
+  border-radius:9px; font:bold 15px Arial; padding:12px 16px }
+.plan:hover,#close-trip:hover { color:#101015; background:var(--rust) }
+#result-count { color:var(--rust); font-weight:bold }
+#planner { width:min(490px,94vw); padding:clamp(18px,4vw,32px); border-radius:18px;
+  border:1px solid #555562; background:#171820; color:#fff7ee; max-height:92vh }
+#planner::backdrop { background:#060710ce }
+#planner h2 { font-size:28px; line-height:1.15; margin:22px 0 10px }
+#planner p { font-size:16px; margin:10px 0 22px }
+#close-trip { float:right; font-size:22px; padding:4px 10px }
+.choices { display:grid; grid-template-columns:1fr 1.6fr; gap:14px }
+.choices select { background:#0c0d12; cursor:pointer }
+.quote { margin:24px 0 12px; padding:16px; border-radius:10px; background:#272831 }
+.quote strong { display:block; font-size:clamp(22px,5vw,32px); color:var(--rust) }
+#save-trip { display:block; text-align:center }
+@media(max-width:380px){ .choices { grid-template-columns:1fr } }
